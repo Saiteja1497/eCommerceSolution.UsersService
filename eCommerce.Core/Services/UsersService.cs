@@ -18,6 +18,17 @@ namespace eCommerce.Core.Services
             _usersRepository = usersRepository;
             _mapper = mapper;
         }
+
+        public async Task<UserDTO> GetUserByUserID(Guid? userID)
+        {
+            if(userID == null)
+                throw new ArgumentNullException(nameof(userID), "UserID cannot be null");
+
+            ApplicationUser? user = await _usersRepository.GetUserByUserID(userID);
+
+            return _mapper.Map<UserDTO>(user);
+        }
+
         public async Task<AuthenticationResponse?> Login(LoginRequest loginRequest)
         {
             ApplicationUser? user = await _usersRepository.GetUserByEmailAndPassword(loginRequest.Email, loginRequest.Password);

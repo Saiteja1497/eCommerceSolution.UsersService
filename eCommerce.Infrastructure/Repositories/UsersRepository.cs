@@ -48,5 +48,18 @@ namespace eCommerce.Infrastructure.Repositories
 
         }
 
+        public async Task<ApplicationUser?> GetUserByUserID(Guid? userID)
+        {
+            if (userID == null)
+                return null;
+
+
+            string query = "SELECT * FROM public.\"Users\" WHERE \"UserID\" = @UserID";
+            var parameter = new { UserID = userID };
+
+            using var connection =   _dbContext.DbConnection.QueryFirstOrDefaultAsync<ApplicationUser>(query, parameter);
+
+            return await connection;
+        }
     }
 }
